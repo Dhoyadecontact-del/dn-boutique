@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>D&N Boutique — Moroni</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #F6F4EF;
+      --navy: #13233A;
+      --gold: #B58938;
+      --gold-light: #DFC389;
+      --text-muted: #5F6875;
+      --card-bg: rgba(255, 255, 255, 0.90);
+      --border-soft: rgba(19, 35, 58, 0.10);
+      --whatsapp: #1E9E52;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--navy);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Arrière-plan fixe bien visible */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-color: var(--bg-cream);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      opacity: 0.72;
+      transition: background-image 0.5s ease;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, rgba(246, 244, 239, 0.32) 0%, rgba(246, 244, 239, 0.45) 55%, rgba(246, 244, 239, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    /* Header fixe */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 244, 239, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .brand-fallback {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.5px;
+      color: var(--navy);
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .currency-toggle {
+      display: flex;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 2px;
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .currency-btn.active {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .cart-pill {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(19, 35, 58, 0.18);
+    }
+
+    /* Hero éditorial */
+    .hero {
+      max-width: 1200px;
+      margin: 16px auto 12px;
+      padding: 0 16px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(19, 35, 58, 0.06);
+    }
+
+    .hero-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      background: rgba(246, 244, 239, 0.95);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .badge span { color: var(--gold); font-weight: 700; }
+
+    /* Barre filtres & recherche */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 14px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .search-box {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 14px;
+      color: var(--navy);
+      outline: none;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-chip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--border-soft);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Grille catalogue */
+    .catalog {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 14px 32px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .catalog { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    }
+    @media (min-width: 1024px) {
+      .catalog { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 16px rgba(19, 35, 58, 0.06);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      background: #EAE5DC;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .card-media:hover img { transform: scale(1.03); }
+
+    .view-pill {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(19, 35, 58, 0.78);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .cat-tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--navy);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .card-body {
+      padding: 11px 11px 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--navy);
+    }
+
+    .card-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .card-btn {
+      margin-top: 4px;
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Modale détail produit */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(19, 35, 58, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 16px; }
+    }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 22px 22px 0 0;
+      padding: 18px;
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.18);
+    }
+
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 20px; }
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .close-btn {
+      background: var(--bg-cream);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--navy);
+    }
+
+    .modal-img-wrap {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      max-height: 330px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #EAE5DC;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .opt-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-muted);
+      margin: 10px 0 6px;
+      display: block;
+    }
+
+    .opt-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .opt-pill {
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--navy);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .opt-pill.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .primary-cta {
+      width: 100%;
+      margin-top: 16px;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Tiroir Panier */
+    .cart-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-soft);
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 54px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #EAE5DC;
+    }
+
+    .cart-item-info { flex: 1; }
+    .cart-item-title { font-weight: 700; font-size: 13px; }
+    .cart-item-meta { font-size: 11px; color: var(--text-muted); margin: 2px 0; }
+    .cart-item-price { font-size: 12px; font-weight: 700; color: var(--gold); }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .summary-box {
+      background: var(--bg-cream);
+      border-radius: 12px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 13px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border-soft);
+      padding-top: 8px;
+      margin-top: 6px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      text-decoration: none;
+      background: var(--whatsapp);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .wa-btn.secondary {
+      background: var(--navy);
+    }
+
+    .copy-order-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid var(--border-soft);
+      color: var(--navy);
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(255, 255, 255, 0.90);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border-soft);
+      padding: 24px 16px 36px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .mandatory-note {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+      background: var(--bg-cream);
+      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .footer-contacts {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .footer-tools {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tool-btn {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#" class="brand">
+        <div class="brand-logo-wrap" id="logoWrap">
+          <span class="brand-fallback">D&N</span>
+        </div>
+        <div>
+          <div class="brand-title">D&N Boutique</div>
+          <div class="brand-sub">Moroni • Prêt-à-porter</div>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <div class="currency-toggle">
+          <button class="currency-btn active" id="btnEur" onclick="setCurrency('EUR')">€</button>
+          <button class="currency-btn" id="btnKmf" onclick="setCurrency('KMF')">KMF</button>
+        </div>
+        <button class="cart-pill" onclick="openCart()">
+          Panier (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <div class="hero-kicker">Collection Sélectionnée • Moroni</div>
+      <h1 class="hero-title">L’élégance au quotidien, livrée chez vous</h1>
+      <div class="hero-badges">
+        <div class="badge">Femme : <span id="badgeFemme">dès 15 €</span></div>
+        <div class="badge">Homme : <span id="badgeHomme">dès 45 €</span></div>
+        <div class="badge">Livraison Moroni : <span id="badgeLiv">2 €</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <input type="search" id="searchInput" class="search-box" placeholder="Rechercher une robe, un ensemble, une chemise..." oninput="renderCatalog()" />
+    <div class="filter-row" id="filterRow">
+      <button class="filter-chip active" data-cat="ALL" onclick="setCategory('ALL', this)">Tout le catalogue</button>
+      <button class="filter-chip" data-cat="Femme" onclick="setCategory('Femme', this)">Femme (dès 15 €)</button>
+      <button class="filter-chip" data-cat="Homme" onclick="setCategory('Homme', this)">Homme (dès 45 €)</button>
+      <button class="filter-chip" data-cat="Ensembles" onclick="setCategory('Ensembles', this)">Ensembles</button>
+      <button class="filter-chip" data-cat="Robes" onclick="setCategory('Robes', this)">Robes & Hauts</button>
+    </div>
+  </section>
+
+  <main class="catalog" id="catalogGrid"></main>
+
+  <footer>
+    <div class="footer-inner">
+      <p class="mandatory-note">Ce pas tout les bon prix, Les prix ce donner sur WhatsApp directement</p>
+      <div class="footer-contacts">
+        <strong>D&N Boutique — Moroni</strong><br/>
+        WhatsApp Comores : +269 3567233 • WhatsApp France : +33 7 46 21 73 82<br/>
+        Livraison rapide à Moroni : 2 € (1 000 KMF) • Toutes tailles & toutes couleurs disponibles
+      </div>
+      <div class="footer-tools">
+        <button class="tool-btn" onclick="downloadHtml()">Télécharger index.html</button>
+        <button class="tool-btn" onclick="copyHtmlCode()">Copier le code du site</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Produit -->
+  <div class="modal-backdrop" id="productModal" onclick="closeModalOnBg(event, 'productModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <span style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;" id="modalCat">Collection</span>
+        <button class="close-btn" onclick="closeModal('productModal')">×</button>
+      </div>
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+        <button class="view-pill" id="modalViewBtn" onclick="toggleModalView()">Voir Dos</button>
+      </div>
+      <h2 class="card-title" style="font-size:22px;" id="modalTitle">Article</h2>
+      <div class="card-price" style="font-size:15px;margin-top:2px;" id="modalPrice">dès 15 €</div>
+
+      <span class="opt-label">Choisir la taille</span>
+      <div class="opt-grid" id="sizeOptions"></div>
+
+      <span class="opt-label">Choisir la couleur</span>
+      <div class="opt-grid" id="colorOptions"></div>
+
+      <button class="primary-cta" onclick="addSelectedToCart()">Ajouter au panier</button>
+    </div>
+  </div>
+
+  <!-- Modale Panier -->
+  <div class="modal-backdrop" id="cartModal" onclick="closeModalOnBg(event, 'cartModal')">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <h2 class="card-title" style="font-size:22px;">Votre Panier</h2>
+        <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+      </div>
+
+      <div id="cartItemsList"></div>
+
+      <div id="cartCheckoutArea" style="display:none;">
+        <span class="opt-label">Quartier de livraison à Moroni / Note</span>
+        <input type="text" id="clientAddress" class="search-box" style="padding:9px 12px;font-size:13px;" placeholder="Ex: Moroni Oasis, Medina, Hankounou..." oninput="updateWhatsAppLinks()" />
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Sous-total articles</span><span id="subTotalText">0 €</span></div>
+          <div class="summary-row"><span>Livraison Moroni</span><span id="deliveryText">2 €</span></div>
+          <div class="summary-row total"><span>Total estimé</span><span id="grandTotalText">0 €</span></div>
+        </div>
+
+        <p style="font-size:11px;font-weight:700;color:var(--navy);margin-bottom:6px;text-align:center;">
+          Ce pas tout les bon prix, Les prix ce donner sur WhatsApp directement
+        </p>
+
+        <a id="waComoresLink" class="wa-btn" href="https://wa.me/2693567233" target="_blank" rel="noopener">
+          Commander sur WhatsApp Comores (+269 3567233)
+        </a>
+        <a id="waFranceLink" class="wa-btn secondary" href="https://wa.me/33746217382" target="_blank" rel="noopener">
+          Commander sur WhatsApp France (+33 7 46 21 73 82)
+        </a>
+        <button class="copy-order-btn" onclick="copyOrderText()">Copier le récapitulatif de commande</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 109 liens ImgBB fournis (39e = Logo, 109e = Arrière-plan)
+    const ALL_IBB_LINKS = [
+      "https://ibb.co/QFDJzK7b", "https://ibb.co/f6bbm2D", "https://ibb.co/twGs8BfZ", "https://ibb.co/hxJJFjk5",
+      "https://ibb.co/5WzVsPJ5", "https://ibb.co/YT81yKNr", "https://ibb.co/932pZy9n", "https://ibb.co/mr1hYnjJ",
+      "https://ibb.co/nJGrvF3", "https://ibb.co/Xf1HK2QR", "https://ibb.co/B5pPSqRk", "https://ibb.co/gFmq0gPn",
+      "https://ibb.co/k2NB9TSj", "https://ibb.co/PzVYbnm2", "https://ibb.co/cS5nL4Nx", "https://ibb.co/Xr1HQNsk",
+      "https://ibb.co/cSWVbqLM", "https://ibb.co/CshWSbGN", "https://ibb.co/2B2XRN3", "https://ibb.co/YFt7yfh4",
+      "https://ibb.co/Jw8089dM", "https://ibb.co/93vd8nZs", "https://ibb.co/ynCdmn17", "https://ibb.co/v4XkffFn",
+      "https://ibb.co/mFdX5wT6", "https://ibb.co/CKj3mPT4", "https://ibb.co/gF9Rqjzx", "https://ibb.co/ddqmHJt",
+      "https://ibb.co/NnFFhGHP", "https://ibb.co/qY51GFxd", "https://ibb.co/mCVdS4QZ", "https://ibb.co/gFc1HYVf",
+      "https://ibb.co/PvdDP16p", "https://ibb.co/CpwDB0C0", "https://ibb.co/ZzHBpbw6", "https://ibb.co/FqHc81CG",
+      "https://ibb.co/qMhWm7wk", "https://ibb.co/V0rB57xy", "https://ibb.co/q3s9WMRQ", "https://ibb.co/HmTBDMy",
+      "https://ibb.co/vCHQypwX", "https://ibb.co/PZ0NTXkS", "https://ibb.co/NnxNVmhb", "https://ibb.co/xS4jWYM8",
+      "https://ibb.co/0jJcsyMp", "https://ibb.co/LsBqHrD", "https://ibb.co/Vc7hv2jP", "https://ibb.co/pv6bh3Bp",
+      "https://ibb.co/n8MyjzgY", "https://ibb.co/VhgRJtM", "https://ibb.co/0Hw5dZR", "https://ibb.co/S7PVFDG5",
+      "https://ibb.co/gbHskYq5", "https://ibb.co/7t86btz7", "https://ibb.co/Ld2j18Wm", "https://ibb.co/8gJqnP1p",
+      "https://ibb.co/BVTHf4Hb", "https://ibb.co/NgRYCf0n", "https://ibb.co/LhSB8BJZ", "https://ibb.co/rRMpjGSP",
+      "https://ibb.co/nsPnfhHp", "https://ibb.co/n8kxfwB7", "https://ibb.co/kVFBN283", "https://ibb.co/BKCsV0hD",
+      "https://ibb.co/qLQ0vZhs", "https://ibb.co/HL2prMDX", "https://ibb.co/B5LB3x9q", "https://ibb.co/Y48Bn0hs",
+      "https://ibb.co/Rkpx97kD", "https://ibb.co/0jNQVkrX", "https://ibb.co/Z1BjRVw8", "https://ibb.co/k6Pxc8Lz",
+      "https://ibb.co/B2yHqhqz", "https://ibb.co/HTR4rxv1", "https://ibb.co/RGr6fk57", "https://ibb.co/SwKfSSYd",
+      "https://ibb.co/ns0CBx9r", "https://ibb.co/qLSTDSFX", "https://ibb.co/G4RGCyjh", "https://ibb.co/mCFxzTqB",
+      "https://ibb.co/8gbDRy5c", "https://ibb.co/B2nw16Mf", "https://ibb.co/MymtBLF8", "https://ibb.co/BHC8CHx6",
+      "https://ibb.co/B2McQ2ps", "https://ibb.co/Hp7d57G6", "https://ibb.co/bggfwJQr", "https://ibb.co/8LWMPMK4",
+      "https://ibb.co/Gf1DZB6G", "https://ibb.co/rKHYTXkQ", "https://ibb.co/bMjXwH5r", "https://ibb.co/Z6Qnq8nz",
+      "https://ibb.co/tM33xHc3", "https://ibb.co/995R1QZx", "https://ibb.co/S4gTD522", "https://ibb.co/PZjxnNxb",
+      "https://ibb.co/ns7KF5fG", "https://ibb.co/ZR3hS9hq", "https://ibb.co/F4jKgzf7", "https://ibb.co/ccs6k19Y",
+      "https://ibb.co/nM96TbKW", "https://ibb.co/21Fxq1kk", "https://ibb.co/spZvVvXY", "https://ibb.co/dsD7xffJ",
+      "https://ibb.co/XTWLn0M", "https://ibb.co/0jqgNMYR", "https://ibb.co/1GKL8Dt3", "https://ibb.co/ks12GCY4",
+      "https://ibb.co/60JfPKGh", "https://ibb.co/pvBwTHHP"
+    ];
+
+    const LOGO_IBB = ALL_IBB_LINKS[38]; // 39e lien
+    const BG_IBB = ALL_IBB_LINKS[ALL_IBB_LINKS.length - 1]; // 109e lien
+    const PRODUCT_LINKS = ALL_IBB_LINKS.filter((_, idx) => idx !== 38 && idx !== ALL_IBB_LINKS.length - 1);
+
+    const PRODUCT_TITLES = [
+      "Combinaison large noir & blanc", "Ensemble dentelle rose", "Ensemble à pois marron", "Haut croisé motifs géométriques",
+      "Robe asymétrique noire", "Ensemble crop top blanc & pantalon", "Robe drapée soirée", "Ensemble tailleur chic",
+      "Tunique fluide satinée", "Robe midi plissée", "Ensemble deux-pièces côtelé", "Top cache-cœur élégant",
+      "Pantalon palazzo taille haute", "Robe longue bohème", "Blouse col lavallière", "Ensemble urbain décontracté",
+      "Chemise homme coupe droite", "Ensemble homme lin & coton", "Polo homme col zippé", "Chemise homme imprimée",
+      "Ensemble streetwear homme", "Pantalon chino homme", "Surchemise homme tendance", "T-shirt premium homme",
+      "Robe moulante côtelée", "Ensemble jupe fendue & top", "Combinaison pantalon fluide", "Veste blazer cintrée",
+      "Robe portefeuille imprimée", "Top dos nu satiné", "Ensemble maille douce", "Jupe longue plissée",
+      "Chemise oversize satin", "Robe courte volantée", "Ensemble pantalon large", "Body manches longues",
+      "Robe de soirée fendue", "Ensemble chic ceinturé", "Top asymétrique côtelé", "Robe chemise ceinturée",
+      "Ensemble casual chic", "Pantalon tailleur fluide", "Robe bustier élégante", "Cardigan court boutonné",
+      "Ensemble satiné deux-pièces", "Robe midi ajustée", "Haut drapé manches longues", "Ensemble été léger",
+      "Chemise homme col mao", "Ensemble homme casual", "Veste légère homme", "Jean coupe moderne homme",
+      "Robe fleurie légère", "Ensemble crop & jupe", "Top dentelle fine", "Robe maxi fluide",
+      "Ensemble sportif chic", "Blouse fluide imprimée", "Combishort d'été", "Robe dos nu élégante",
+      "Ensemble tailleur pantalon", "Top épaule dénudée", "Jupe midi satinée", "Robe droite minimaliste",
+      "Ensemble maille côtelée", "Chemise rayée chic", "Robe longue plissée", "Top col montant",
+      "Ensemble soirée deux-pièces", "Pantalon fluide ceinturé", "Robe patineuse chic", "Blouse manches bouffantes",
+      "Ensemble ville élégant", "Robe fourreau moderne", "Top croisé satiné", "Ensemble kimono & pantalon",
+      "Chemise homme slim", "Ensemble homme été", "Polo maille homme", "Pantalon habillé homme",
+      "Robe trapèze fluide", "Ensemble jupe crayon", "Top volanté léger", "Robe longue fente latérale",
+      "Ensemble détente chic", "Blouse satinée col V", "Combinaison ceinturée", "Robe cocktail élégante",
+      "Ensemble deux-pièces imprimé", "Top fluide sans manches", "Jupe portefeuille midi", "Robe boutonnée devant",
+      "Ensemble moderne ceinturé", "Chemise fluide blanche", "Robe soirée drapée", "Top côtelé ajusté",
+      "Ensemble chic Moroni", "Pantalon large plissé", "Robe légère imprimée", "Blouse élégante soirée",
+      "Ensemble tendance ville", "Robe midi col carré", "Top satiné fluide", "Ensemble complet chic",
+      "Robe longue élégance", "Ensemble prestige", "Pièce exclusive D&N", "Collection signature D&N"
+    ];
+
+    const SIZES = ["XS", "S", "M", "L", "XL", "XXL", "Toutes tailles"];
+    const COLORS = ["Noir", "Blanc", "Beige", "Marron", "Rose", "Bleu nuit", "Doré", "Selon photo"];
+
+    let currency = "EUR";
+    let activeCategory = "ALL";
+    let cart = [];
+    let currentModalProduct = null;
+    let modalShowBack = false;
+    let selectedSize = "M";
+    let selectedColor = "Selon photo";
+    const resolvedCache = JSON.parse(localStorage.getItem("dn_ibb_cache_v1") || "{}");
+
+    // Résolution automatique d'un lien ibb.co vers son image directe i.ibb.co
+    async function resolveIbbImage(pageUrl) {
+      if (!pageUrl) return "";
+      if (pageUrl.includes("i.ibb.co")) return pageUrl;
+      if (resolvedCache[pageUrl]) return resolvedCache[pageUrl];
+
+      try {
+        const proxyUrl = "https://api.allorigins.win/get?url=" + encodeURIComponent(pageUrl);
+        const res = await fetch(proxyUrl);
+        const data = await res.json();
+        if (data && data.contents) {
+          const match = data.contents.match(/https:\/\/i\.ibb\.co\/[^"'\s<>]+\.(?:jpg|jpeg|png|webp)/i);
+          if (match && match[0]) {
+            resolvedCache[pageUrl] = match[0];
+            localStorage.setItem("dn_ibb_cache_v1", JSON.stringify(resolvedCache));
+            return match[0];
+          }
+        }
+      } catch (e) {}
+      return pageUrl;
+    }
+
+    // Construction du catalogue
+    const PRODUCTS = PRODUCT_LINKS.map((link, i) => {
+      const nextLink = PRODUCT_LINKS[(i + 1) % PRODUCT_LINKS.length];
+      const title = PRODUCT_TITLES[i] || `Création D&N #${i + 1}`;
+      const isHomme = title.toLowerCase().includes("homme");
+      let subCat = isHomme ? "Homme" : "Femme";
+      if (!isHomme && title.toLowerCase().includes("ensemble")) subCat = "Ensembles";
+      else if (!isHomme && (title.toLowerCase().includes("robe") || title.toLowerCase().includes("haut") || title.toLowerCase().includes("top"))) subCat = "Robes";
+
+      return {
+        id: i + 1,
+        title,
+        category: isHomme ? "Homme" : "Femme",
+        subCat,
+        priceEur: isHomme ? 45 : 15,
+        priceKmf: isHomme ? 22500 : 15000,
+        frontPage: link,
+        backPage: nextLink,
+        showBack: false
+      };
+    });
+
+    function formatPrice(eur, kmf) {
+      return currency === "EUR" ? `${eur} €` : `${kmf.toLocaleString("fr-FR")} KMF`;
+    }
+
+    function setCurrency(curr) {
+      currency = curr;
+      document.getElementById("btnEur").classList.toggle("active", curr === "EUR");
+      document.getElementById("btnKmf").classList.toggle("active", curr === "KMF");
+      document.getElementById("badgeFemme").textContent = curr === "EUR" ? "dès 15 €" : "dès 15 000 KMF";
+      document.getElementById("badgeHomme").textContent = curr === "EUR" ? "dès 45 €" : "dès 22 500 KMF";
+      document.getElementById("badgeLiv").textContent = curr === "EUR" ? "2 €" : "1 000 KMF";
+      renderCatalog();
+      renderCart();
+    }
+
+    function setCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "ALL" || p.category === activeCategory || p.subCat === activeCategory;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      grid.innerHTML = filtered.map(p => {
+        const activeUrl = p.showBack ? p.backPage : p.frontPage;
+        const imgSrc = resolvedCache[activeUrl] || activeUrl;
+        return `
+          <article class="card">
+            <div class="card-media" onclick="openProductModal(${p.id})">
+              <span class="cat-tag">${p.category}</span>
+              <img data-ibb="${activeUrl}" src="${imgSrc}" alt="${p.title}" loading="lazy" />
+              <button class="view-pill" onclick="event.stopPropagation(); toggleCardView(${p.id})">
+                ${p.showBack ? "Dos • Face" : "Face • Dos"}
+              </button>
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">${p.title}</h3>
+                <div class="card-price">dès ${formatPrice(p.priceEur, p.priceKmf)}</div>
+              </div>
+              <button class="card-btn" onclick="openProductModal(${p.id})">Choisir & Commander</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      hydrateVisibleImages();
+    }
+
+    function hydrateVisibleImages() {
+      document.querySelectorAll("img[data-ibb]").forEach(async img => {
+        const pageUrl = img.getAttribute("data-ibb");
+        if (pageUrl && !pageUrl.includes("i.ibb.co")) {
+          const direct = await resolveIbbImage(pageUrl);
+          if (direct && img.getAttribute("data-ibb") === pageUrl) {
+            img.src = direct;
+          }
+        }
+      });
+    }
+
+    function toggleCardView(id) {
+      const prod = PRODUCTS.find(p => p.id === id);
+      if (prod) {
+        prod.showBack = !prod.showBack;
+        renderCatalog();
+      }
+    }
+
+    async function openProductModal(id) {
+      currentModalProduct = PRODUCTS.find(p => p.id === id);
+      if (!currentModalProduct) return;
+      modalShowBack = false;
+      selectedSize = "M";
+      selectedColor = "Selon photo";
+
+      document.getElementById("modalCat").textContent = currentModalProduct.category;
+      document.getElementById("modalTitle").textContent = currentModalProduct.title;
+      document.getElementById("modalPrice").textContent = "dès " + formatPrice(currentModalProduct.priceEur, currentModalProduct.priceKmf);
+      await updateModalImage();
+
+      document.getElementById("sizeOptions").innerHTML = SIZES.map(s =>
+        `<button class="opt-pill ${s === selectedSize ? 'selected' : ''}" onclick="selectSize('${s}', this)">${s}</button>`
+      ).join("");
+
+      document.getElementById("colorOptions").innerHTML = COLORS.map(c =>
+        `<button class="opt-pill ${c === selectedColor ? 'selected' : ''}" onclick="selectColor('${c}', this)">${c}</button>`
+      ).join("");
+
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    async function updateModalImage() {
+      if (!currentModalProduct) return;
+      const targetPage = modalShowBack ? currentModalProduct.backPage : currentModalProduct.frontPage;
+      document.getElementById("modalViewBtn").textContent = modalShowBack ? "Voir Face" : "Voir Dos";
+      const imgEl = document.getElementById("modalImg");
+      imgEl.src = resolvedCache[targetPage] || targetPage;
+      const direct = await resolveIbbImage(targetPage);
+      if (direct) imgEl.src = direct;
+    }
+
+    function toggleModalView() {
+      modalShowBack = !modalShowBack;
+      updateModalImage();
+    }
+
+    function selectSize(s, btn) {
+      selectedSize = s;
+      document.querySelectorAll("#sizeOptions .opt-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function selectColor(c, btn) {
+      selectedColor = c;
+      document.querySelectorAll("#colorOptions .opt-pill").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function addSelectedToCart() {
+      if (!currentModalProduct) return;
+      const key = `${currentModalProduct.id}-${selectedSize}-${selectedColor}`;
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: currentModalProduct.id,
+          title: currentModalProduct.title,
+          priceEur: currentModalProduct.priceEur,
+          priceKmf: currentModalProduct.priceKmf,
+          size: selectedSize,
+          color: selectedColor,
+          imgPage: currentModalProduct.frontPage,
+          qty: 1
+        });
+      }
+      updateCartBadge();
+      closeModal("productModal");
+      openCart();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById("cartModal").classList.add("open");
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(i => i.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cartItemsList");
+      const checkout = document.getElementById("cartCheckoutArea");
+
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="text-align:center;padding:24px 0;color:var(--text-muted);font-size:13px;">Votre panier est vide pour le moment.</p>`;
+        checkout.style.display = "none";
+        return;
+      }
+
+      checkout.style.display = "block";
+      list.innerHTML = cart.map(item => {
+        const src = resolvedCache[item.imgPage] || item.imgPage;
+        return `
+          <div class="cart-item">
+            <img src="${src}" alt="${item.title}" />
+            <div class="cart-item-info">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-meta">Taille : ${item.size} • Couleur : ${item.color}</div>
+              <div class="cart-item-price">dès ${formatPrice(item.priceEur * item.qty, item.priceKmf * item.qty)}</div>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" onclick="changeQty('${item.key}', -1)">-</button>
+              <span style="font-size:13px;font-weight:700;">${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const subEur = cart.reduce((s, i) => s + i.priceEur * i.qty, 0);
+      const subKmf = cart.reduce((s, i) => s + i.priceKmf * i.qty, 0);
+      const delEur = 2;
+      const delKmf = 1000;
+
+      document.getElementById("subTotalText").textContent = formatPrice(subEur, subKmf);
+      document.getElementById("deliveryText").textContent = formatPrice(delEur, delKmf);
+      document.getElementById("grandTotalText").textContent = formatPrice(subEur + delEur, subKmf + delKmf);
+
+      updateWhatsAppLinks();
+    }
+
+    function buildOrderMessage() {
+      const address = document.getElementById("clientAddress").value.trim() || "Moroni (à préciser)";
+      const subEur = cart.reduce((s, i) => s + i.priceEur * i.qty, 0);
+      const subKmf = cart.reduce((s, i) => s + i.priceKmf * i.qty, 0);
+      const lines = cart.map((i, idx) =>
+        `${idx + 1}. ${i.title} (x${i.qty}) — Taille: ${i.size}, Couleur: ${i.color} [dès ${i.priceEur * i.qty}€ / ${(i.priceKmf * i.qty).toLocaleString("fr-FR")} KMF]`
+      );
+
+      return [
+        "Bonjour D&N Boutique Moroni, je souhaite commander :",
+        "",
+        ...lines,
+        "",
+        `Livraison Moroni : 2€ / 1 000 KMF`,
+        `Lieu de livraison : ${address}`,
+        `Total estimé : dès ${subEur + 2}€ / ${(subKmf + 1000).toLocaleString("fr-FR")} KMF`,
+        "",
+        "Ce pas tout les bon prix, Les prix ce donner sur WhatsApp directement"
+      ].join("\n");
+    }
+
+    function updateWhatsAppLinks() {
+      if (cart.length === 0) return;
+      const encoded = encodeURIComponent(buildOrderMessage());
+      document.getElementById("waComoresLink").href = `https://wa.me/2693567233?text=${encoded}`;
+      document.getElementById("waFranceLink").href = `https://wa.me/33746217382?text=${encoded}`;
+    }
+
+    function copyOrderText() {
+      navigator.clipboard.writeText(buildOrderMessage()).then(() => {
+        alert("Récapitulatif copié ! Vous pouvez le coller directement dans WhatsApp.");
+      });
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeModalOnBg(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    function downloadHtml() {
+      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    function copyHtmlCode() {
+      navigator.clipboard.writeText("<!DOCTYPE html>\n" + document.documentElement.outerHTML).then(() => {
+        alert("Code HTML complet copié ! Collez-le dans votre fichier index.html sur GitHub.");
+      });
+    }
+
+    // Initialisation du logo (39e lien) et de l'arrière-plan (109e lien)
+    (async function initBrandAssets() {
+      const bgUrl = await resolveIbbImage(BG_IBB);
+      if (bgUrl) {
+        document.getElementById("bgLayer").style.backgroundImage = `url('${bgUrl}')`;
+      }
+      const logoUrl = await resolveIbbImage(LOGO_IBB);
+      if (logoUrl) {
+        document.getElementById("logoWrap").innerHTML = `<img src="${logoUrl}" alt="D&N Boutique Logo" />`;
+      }
+    })();
+
+    renderCatalog();
+  </script>
+</body>
+</html>
